@@ -1,0 +1,154 @@
+### API MAGOS - Endpoints Documentation
+### Base URL: http://localhost:3000/magos
+
+###
+### ==========================================
+### GET - Obtener todos los magos
+### ==========================================
+###
+GET http://localhost:3000/magos
+
+###
+### ==========================================
+### POST - Crear un nuevo mago
+### ==========================================
+###
+POST http://localhost:3000/magos
+Content-Type: application/json
+
+{
+  "nombre": "Harry Potter",
+  "edad": 17,
+  "casa": "Gryffindor",
+  "vivo": true
+}
+
+###
+### ==========================================
+### GET - Obtener mago por ID
+### ==========================================
+###
+### Reemplaza :_id con un ID válido de MongoDB
+GET http://localhost:3000/magos/_id/507f1f77bcf86cd799439011
+
+###
+### ==========================================
+### PUT - Actualizar mago completamente (por ID)
+### ==========================================
+###
+### Reemplaza :_id con un ID válido de MongoDB
+PUT http://localhost:3000/magos/_id/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "nombre": "Harry James Potter",
+  "edad": 18,
+  "casa": "Gryffindor",
+  "vivo": true
+}
+
+###
+### ==========================================
+### PATCH - Actualizar mago parcialmente (por ID)
+### ==========================================
+###
+### Reemplaza :_id con un ID válido de MongoDB
+PATCH http://localhost:3000/magos/_id/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "edad": 19
+}
+
+###
+### ==========================================
+### DELETE - Eliminar mago (por ID)
+### ==========================================
+###
+### Reemplaza :_id con un ID válido de MongoDB
+DELETE http://localhost:3000/magos/_id/507f1f77bcf86cd799439011
+
+###
+### ==========================================
+### GET - Buscar magos por nombre
+### ==========================================
+###
+GET http://localhost:3000/magos/nombre/Harry%20Potter
+
+###
+### ==========================================
+### GET - Buscar magos por edad
+### ==========================================
+###
+GET http://localhost:3000/magos/edad/17
+
+###
+### ==========================================
+### GET - Buscar magos por casa
+### ==========================================
+###
+GET http://localhost:3000/magos/casa/Gryffindor
+
+###
+### ==========================================
+### GET - Buscar magos por estado (vivo/muerto)
+### ==========================================
+###
+### Valores válidos: "true" o "false"
+GET http://localhost:3000/magos/vivo/true
+
+###
+### ==========================================
+### Ejemplos adicionales de magos para crear
+### ==========================================
+###
+
+### Ejemplo 2: Hermione Granger
+POST http://localhost:3000/magos
+Content-Type: application/json
+
+{
+  "nombre": "Hermione Granger",
+  "edad": 17,
+  "casa": "Gryffindor",
+  "vivo": true
+}
+
+###
+
+### Ejemplo 3: Ron Weasley
+POST http://localhost:3000/magos
+Content-Type: application/json
+
+{
+  "nombre": "Ron Weasley",
+  "edad": 17,
+  "casa": "Gryffindor",
+  "vivo": true
+}
+
+###
+
+### Ejemplo 4: Severus Snape (fallecido)
+POST http://localhost:3000/magos
+Content-Type: application/json
+
+{
+  "nombre": "Severus Snape",
+  "edad": 38,
+  "casa": "Slytherin",
+  "vivo": false
+}
+
+###
+
+### Ejemplo 5: Albus Dumbledore (fallecido)
+POST http://localhost:3000/magos
+Content-Type: application/json
+
+{
+  "nombre": "Albus Dumbledore",
+  "edad": 150,
+  "casa": "Gryffindor",
+  "vivo": false
+}

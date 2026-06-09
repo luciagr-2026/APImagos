@@ -1,0 +1,62 @@
+ [
+  {
+    "nombre": "Harry Potter",
+    "casa": "Gryffindor",
+    "edad": 18,
+    "vivo": true
+  },
+  {
+    "nombre": "Hermione Granger",
+    "casa": "Gryffindor",
+    "edad": 18,
+    "vivo": true
+  },
+  {
+    "nombre": "Ron Weasley",
+    "casa": "Gryffindor",
+    "edad": 18,
+    "vivo": true
+  },
+  {
+    "nombre": "Albus Dumbledore",
+    "casa": "Gryffindor",
+    "edad": 150,
+    "vivo": false
+  },
+  {
+    "nombre": "Severus Snape",
+    "casa": "Slytherin",
+    "edad": 38,
+    "vivo": false
+  },
+  {
+    "nombre": "Draco Malfoy",
+    "casa": "Slytherin",
+    "edad": 18,
+    "vivo": true
+  },
+  {
+    "nombre": "Cedric Diggory",
+    "casa": "Hufflepuff",
+    "edad": 18,
+    "vivo": false
+  },
+  {
+    "nombre": "Luna Lovegood",
+    "casa": "Ravenclaw",
+    "edad": 18,
+    "vivo": true
+  },
+  {
+    "nombre": "Cho Chang",
+    "casa": "Ravenclaw",
+    "edad": 18,
+    "vivo": true
+  },
+  {
+    "nombre": "Neville Longbottom",
+    "casa": "Gryffindor",
+    "edad": 18,
+    "vivo": true
+  }
+]

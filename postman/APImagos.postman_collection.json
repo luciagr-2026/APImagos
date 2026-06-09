@@ -1,0 +1,297 @@
+{
+  "info": {
+    "_postman_id": "apimagos-collection",
+    "name": "API Magos",
+    "description": "Colección de endpoints para la API de Magos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Magos Básicos",
+      "item": [
+        {
+          "name": "Obtener todos los magos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/magos",
+              "host": ["{{base_url}}"],
+              "path": ["magos"]
+            },
+            "description": "Obtiene la lista completa de todos los magos"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear nuevo mago",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Harry Potter\",\n  \"edad\": 17,\n  \"casa\": \"Gryffindor\",\n  \"vivo\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/magos",
+              "host": ["{{base_url}}"],
+              "path": ["magos"]
+            },
+            "description": "Crea un nuevo mago en la base de datos"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Operaciones por ID",
+      "item": [
+        {
+          "name": "Obtener mago por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/magos/_id/{{mago_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "_id", "{{mago_id}}"]
+            },
+            "description": "Obtiene un mago específico por su ID de MongoDB"
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar mago completamente (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Harry James Potter\",\n  \"edad\": 18,\n  \"casa\": \"Gryffindor\",\n  \"vivo\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/magos/_id/{{mago_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "_id", "{{mago_id}}"]
+            },
+            "description": "Actualiza completamente un mago (reemplaza todos los campos)"
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar mago parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"edad\": 19\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/magos/_id/{{mago_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "_id", "{{mago_id}}"]
+            },
+            "description": "Actualiza parcialmente un mago (solo los campos especificados)"
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar mago",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/magos/_id/{{mago_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "_id", "{{mago_id}}"]
+            },
+            "description": "Elimina un mago de la base de datos"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Búsquedas Filtradas",
+      "item": [
+        {
+          "name": "Buscar por nombre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/magos/nombre/Harry Potter",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "nombre", "Harry Potter"]
+            },
+            "description": "Busca magos por su nombre"
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar por edad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/magos/edad/17",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "edad", "17"]
+            },
+            "description": "Busca magos por edad"
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar por casa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/magos/casa/Gryffindor",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "casa", "Gryffindor"]
+            },
+            "description": "Busca magos por su casa (Gryffindor, Hufflepuff, Ravenclaw, Slytherin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar por estado (vivo/muerto)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/magos/vivo/true",
+              "host": ["{{base_url}}"],
+              "path": ["magos", "vivo", "true"]
+            },
+            "description": "Busca magos por estado (true = vivo, false = muerto)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ejemplos de Datos",
+      "item": [
+        {
+          "name": "Crear - Hermione Granger",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Hermione Granger\",\n  \"edad\": 17,\n  \"casa\": \"Gryffindor\",\n  \"vivo\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/magos",
+              "host": ["{{base_url}}"],
+              "path": ["magos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear - Ron Weasley",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ron Weasley\",\n  \"edad\": 17,\n  \"casa\": \"Gryffindor\",\n  \"vivo\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/magos",
+              "host": ["{{base_url}}"],
+              "path": ["magos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear - Severus Snape",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Severus Snape\",\n  \"edad\": 38,\n  \"casa\": \"Slytherin\",\n  \"vivo\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/magos",
+              "host": ["{{base_url}}"],
+              "path": ["magos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear - Albus Dumbledore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Albus Dumbledore\",\n  \"edad\": 150,\n  \"casa\": \"Gryffindor\",\n  \"vivo\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/magos",
+              "host": ["{{base_url}}"],
+              "path": ["magos"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "mago_id",
+      "value": "507f1f77bcf86cd799439011",
+      "type": "string"
+    }
+  ]
+}
